@@ -8,7 +8,7 @@
 </svelte:head>
 
 <main>
-  <a class="back" href="/">Volver al CV</a>
+  <a class="back" href="/">Volver al inicio</a>
 
   <h1>{name}</h1>
   <p class="tagline">{tagline}</p>

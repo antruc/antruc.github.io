@@ -6,5 +6,5 @@
 <main>
   <h1>Página no encontrada</h1>
   <p>La dirección no existe o cambió de lugar.</p>
-  <a class="button" href="/">Volver al CV</a>
+  <a class="button" href="/">Volver al inicio</a>
 </main>

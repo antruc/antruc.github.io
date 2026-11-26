@@ -1,6 +1,5 @@
 <script>
   import '@fontsource-variable/atkinson-hyperlegible-next'
-  import '@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css'
   import '@fontsource-variable/jetbrains-mono'
   import '@knadh/oat/css/00-base.css'
   import '@knadh/oat/css/01-theme.css'

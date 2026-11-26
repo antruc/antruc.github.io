@@ -165,7 +165,7 @@
           >{[job.where, job.when].filter(Boolean).join(' | ')}</span
         >
       </div>
-      <p><em>{job.role}</em></p>
+      <p class="muted">{job.role}</p>
       <ul>
         {#each job.tasks as task (task)}
           <li>{task}</li>
@@ -259,10 +259,13 @@
     inset: 0;
   }
 
+  h2 {
+    font-family: var(--font-mono);
+  }
+
   h3 {
     margin: 0;
     font-size: var(--text-4);
-    font-family: var(--font-mono);
   }
 
   .card small {

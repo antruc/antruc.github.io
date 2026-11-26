@@ -15,7 +15,7 @@
 
 .badge {
   font-family: var(--font-mono);
-  font-size: var(--text-7);
+  font-size: 0.8125rem;
 }
 
 img {

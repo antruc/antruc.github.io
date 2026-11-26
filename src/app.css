@@ -1,0 +1,8 @@
+:root {
+  --background: light-dark(#fefefe, #161616);
+  --foreground: light-dark(#161616, #fefefe);
+  --primary: light-dark(#161616, #fefefe);
+  --primary-foreground: light-dark(#fefefe, #161616);
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}

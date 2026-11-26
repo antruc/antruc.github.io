@@ -1,34 +1,27 @@
 {
   "name": "antruc-site",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "type": "module",
   "private": true,
   "scripts": {
-    "prettier": "bunx prettier src tests *.config.js --check",
-    "lint": "bunx eslint src tests *.config.js",
-    "format": "bun run lint -- --fix && bun run prettier -- --write",
-    "dev": "vite",
+    "dev": "vite dev",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "bunx vitest run",
-    "test:watch": "bunx vitest"
+    "check": "svelte-kit sync && svelte-check",
+    "fmt": "bun fmt src vite.config.js",
+    "fmt:check": "bun fmt --check src vite.config.js"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
-    "@sveltejs/vite-plugin-svelte": "^7.2.0",
-    "@tailwindcss/vite": "^4.3.3",
-    "daisyui": "^5.6.18",
-    "eslint": "^9.39.5",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-svelte": "^3.21.0",
-    "globals": "^17.7.0",
-    "jsdom": "^29.1.1",
-    "prettier": "^3.9.5",
-    "prettier-plugin-svelte": "^4.1.1",
-    "svelte": "^5.56.6",
-    "tailwindcss": "^4.3.3",
-    "vite": "^8.1.5",
-    "vitest": "^4.1.10"
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@knadh/oat": "^1.1.0",
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.4.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "svelte": "^5.59.2",
+    "svelte-check": "^4.7.8",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8"
   },
   "license": "GPL-3.0-only"
 }

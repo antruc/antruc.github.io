@@ -6,9 +6,9 @@
   --card: var(--background);
   --card-foreground: var(--foreground);
   --muted: light-dark(#f3f3f3, #1f1f1f);
-  --muted-foreground: light-dark(#5f5f5f, #a3a3a3);
+  --muted-foreground: light-dark(#4a4a4a, #b4b4b4);
   --faint: var(--muted);
-  --border: light-dark(#e4e4e4, #2e2e2e);
+  --border: light-dark(#d0d0d0, #3d3d3d);
   --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 }

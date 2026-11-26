@@ -6,6 +6,8 @@ export default defineConfig({
   plugins: [
     sveltekit({
       adapter: adapter(),
+      // 404.html is served at any depth, so asset paths must be absolute
+      paths: { relative: false },
       csp: {
         mode: 'hash',
         directives: {

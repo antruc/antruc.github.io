@@ -28,7 +28,8 @@
       name: 'Bongo Cat',
       href: 'https://play.google.com/store/apps/details?id=bmf.bongo.cat',
       text: 'App musical para Android con dieciocho instrumentos y más de un millón de descargas.',
-      tags: ['Android', 'Google Play']
+      tags: ['Android', 'Google Play'],
+      cta: 'Ver en Google Play'
     }
   ]
 
@@ -126,14 +127,11 @@
       <a class="button outline" href="https://github.com/antruc" target="_blank"
         >GitHub</a
       >
+      <a class="button outline" href="mailto:admin@antruc.dev">Correo</a>
     </nav>
   </header>
 
-  <p class="links mono">
-    <a href="mailto:admin@antruc.dev">admin@antruc.dev</a>
-  </p>
-
-  <p>
+  <p class="intro">
     Soy desarrollador autodidacta con más de ocho años de experiencia en
     programación web y Android. Actualmente dirijo el área de informática de
     CONSAEFA, donde automatizo procesos, administro la infraestructura y
@@ -143,11 +141,7 @@
   <h2>Proyectos</h2>
   <div class="projects">
     {#each projects as p (p.name)}
-      <a
-        class="card"
-        href={p.href}
-        target={p.href.startsWith('http') ? '_blank' : undefined}
-      >
+      <div class="card">
         <h3>{p.name}</h3>
         <small>{p.text}</small>
         <div>
@@ -155,7 +149,13 @@
             <span class="badge outline">{tag}</span>
           {/each}
         </div>
-      </a>
+        <a
+          class="button outline small"
+          href={p.href}
+          target={p.href.startsWith('http') ? '_blank' : undefined}
+          >{p.cta ?? 'Ver proyecto'}</a
+        >
+      </div>
     {/each}
   </div>
 
@@ -225,16 +225,8 @@
     color: var(--muted-foreground);
   }
 
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-6);
-    margin: var(--space-6) 0;
-  }
-
-  .links a {
-    color: inherit;
-    text-decoration: underline;
+  .intro {
+    margin-top: var(--space-6);
   }
 
   .projects {
@@ -247,13 +239,25 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
+    position: relative;
     padding: var(--space-5);
     transition: border-color var(--transition-fast);
   }
 
   .card:hover {
-    color: var(--card-foreground);
     border-color: var(--foreground);
+  }
+
+  .card .button {
+    align-self: flex-start;
+    margin-top: var(--space-2);
+  }
+
+  /* Stretch the link over the card so the whole card stays clickable */
+  .card .button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
   }
 
   .card h3 {

@@ -38,7 +38,7 @@
       place: 'CONSAEFA S.C.',
       role: 'Responsable de Informática',
       where: 'Talpa de Allende, Jalisco',
-      when: 'Junio 2024 a la actualidad',
+      when: 'Junio 2024 – Actualidad',
       tasks: [
         'Construí un sistema de inventario, primero en VBA, luego migrado a una aplicación Android y de escritorio.',
         'Desarrollé aplicaciones de registro en campo que entregan los datos listos para su análisis.',
@@ -51,7 +51,7 @@
     {
       place: 'Desarrollador Web Freelance',
       role: 'Desarrollo Web y Sistemas Embebidos',
-      when: 'Enero 2022 a junio 2024',
+      when: 'Enero 2022 – Junio 2024',
       tasks: [
         'Construí sitios web para negocios locales con WordPress, del diseño al mantenimiento.',
         'Fabriqué dispositivos de propósito específico con Arduino y Raspberry Pi Pico.',
@@ -62,7 +62,7 @@
       place: 'BudaCat',
       role: 'Desarrollador de Aplicaciones Android',
       where: 'El Grullo, Jalisco',
-      when: 'Septiembre 2018 a enero 2022',
+      when: 'Septiembre 2018 – Enero 2022',
       tasks: [
         'Desarrollé y publiqué aplicaciones Android, del código a la identidad visual y los gráficos de tienda, con más de 4 millones de descargas y 4.5 estrellas en promedio.',
         'Gestioné las campañas publicitarias en Google Ads.'
@@ -72,7 +72,7 @@
       place: 'Comex',
       role: 'Encargado de Tienda',
       where: 'Autlán de Navarro, Jalisco',
-      when: 'Agosto 2014 a abril 2016',
+      when: 'Agosto 2014 – Abril 2016',
       tasks: [
         'Administré la operación diaria de la sucursal: atención a clientes, inventario, caja y facturación electrónica.'
       ]
@@ -115,7 +115,7 @@
           srcset="/img/logo-dark.svg"
           media="(prefers-color-scheme: dark)"
         />
-        <img src="/img/logo-light.svg" alt="" width="72" height="72" />
+        <img src="/img/logo-light.svg" alt="" width="80" height="80" />
       </picture>
       <h1>Antonio Rubio Castañeda</h1>
     </div>
@@ -161,9 +161,11 @@
     <article>
       <div class="row">
         <h3>{job.place}</h3>
-        <span class="mono">{job.when}</span>
+        <span class="muted"
+          >{[job.where, job.when].filter(Boolean).join(' | ')}</span
+        >
       </div>
-      <p class="muted">{job.role}{job.where ? `, ${job.where}` : ''}</p>
+      <p><em>{job.role}</em></p>
       <ul>
         {#each job.tasks as task (task)}
           <li>{task}</li>
@@ -198,13 +200,13 @@
     gap: var(--space-4);
   }
 
-  .who img {
+  .who picture {
     flex: none;
   }
 
   h1 {
     margin: 0;
-    font-size: var(--text-1);
+    font-size: clamp(2rem, 1.7rem + 1.4vw, 2.625rem);
   }
 
   nav {
@@ -257,9 +259,10 @@
     inset: 0;
   }
 
-  .card h3 {
+  h3 {
     margin: 0;
     font-size: var(--text-4);
+    font-family: var(--font-mono);
   }
 
   .card small {
@@ -281,11 +284,6 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 0 var(--space-4);
-  }
-
-  .row h3 {
-    margin: 0;
-    font-size: var(--text-4);
   }
 
   article p {

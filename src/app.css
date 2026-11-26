@@ -13,6 +13,11 @@
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 }
 
+.badge {
+  font-family: var(--font-mono);
+  font-size: var(--text-7);
+}
+
 img {
   height: auto;
 }

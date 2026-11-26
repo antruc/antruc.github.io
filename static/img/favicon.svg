@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 95.25 95.25">
+  <style>
+    path {
+      stroke: #161616;
+      stroke-width: 2.79352;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    @media (prefers-color-scheme: dark) {
+      path {
+        stroke: #fefefe;
+      }
+    }
+  </style>
+  <g transform="matrix(0.77023,0,0,0.77023,-1.0355055,-1.7282377)">
+    <path
+      fill="#fefefe"
+      d="M -10.472729,63.175545 A 53.603138,53.60429 0 0 1 -64.075867,116.77983 53.603138,53.60429 0 0 1 -117.679,63.175545"
+      transform="rotate(-90)"
+    />
+    <path
+      fill="#161616"
+      d="M 117.67922,-63.177635 A 53.603138,53.60429 0 0 1 64.07608,-9.5733452 53.603138,53.60429 0 0 1 10.472942,-63.177635"
+      transform="rotate(90)"
+    />
+  </g>
+</svg>

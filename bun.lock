@@ -4,18 +4,16 @@
   "workspaces": {
     "": {
       "name": "antruc-site",
-      "dependencies": {
+      "devDependencies": {
         "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
         "@fontsource-variable/jetbrains-mono": "^5.3.0",
         "@knadh/oat": "^1.1.0",
-      },
-      "devDependencies": {
         "@sveltejs/adapter-static": "^4.0.1",
         "@sveltejs/kit": "^3.4.1",
         "@sveltejs/vite-plugin-svelte": "^7.3.2",
         "svelte": "^5.59.2",
         "svelte-check": "^4.7.8",
-        "typescript": "^6",
+        "typescript": "^6.0.3",
         "vite": "^8.3.8",
       },
     },

@@ -115,12 +115,9 @@
           srcset="/img/logo-dark.svg"
           media="(prefers-color-scheme: dark)"
         />
-        <img src="/img/logo-light.svg" alt="" width="56" height="56" />
+        <img src="/img/logo-light.svg" alt="" width="72" height="72" />
       </picture>
-      <div>
-        <h1>Antonio Rubio Castañeda</h1>
-        <p class="mono">Desarrollador web, Android y SIG</p>
-      </div>
+      <h1>Antonio Rubio Castañeda</h1>
     </div>
     <nav>
       <a class="button" href="/cv.pdf" target="_blank">Descargar CV</a>
@@ -207,7 +204,7 @@
 
   h1 {
     margin: 0;
-    font-size: var(--text-2);
+    font-size: var(--text-1);
   }
 
   nav {

@@ -1,34 +1,314 @@
+<script>
+  const projects = [
+    {
+      name: 'geophis',
+      href: '/geophis/',
+      text: 'Librería de Python que convierte procesos SIG repetitivos en scripts que una IA puede escribir por ti.',
+      tags: ['Python', 'PyPI']
+    },
+    {
+      name: 'Scrita',
+      href: '/scrita/',
+      text: 'Transcribe audio sin conexión en Android y separa hasta seis hablantes.',
+      tags: ['Flutter', 'Android']
+    },
+    {
+      name: 'Anima',
+      href: '/anima/',
+      text: 'Filtra fotos y videos de cámaras trampa y se queda solo con los que tienen fauna o personas.',
+      tags: ['Python', 'ONNX']
+    },
+    {
+      name: 'tumba',
+      href: '/tumba/',
+      text: 'CLI que cifra archivos con AES-GCM 256 y oculta su nombre y su tipo.',
+      tags: ['Node.js', 'npm']
+    },
+    {
+      name: 'Bongo Cat',
+      href: 'https://play.google.com/store/apps/details?id=bmf.bongo.cat',
+      text: 'App musical para Android con dieciocho instrumentos y más de un millón de descargas.',
+      tags: ['Android', 'Google Play']
+    }
+  ]
+
+  const jobs = [
+    {
+      place: 'CONSAEFA S.C.',
+      role: 'Responsable de Informática',
+      where: 'Talpa de Allende, Jalisco',
+      when: 'Junio 2024 a la actualidad',
+      tasks: [
+        'Construí un sistema de inventario, primero en VBA, luego migrado a una aplicación Android y de escritorio.',
+        'Desarrollé aplicaciones de registro en campo que entregan los datos listos para su análisis.',
+        'Unifiqué la base de datos de los clientes e implementé un sistema local para su administración.',
+        'Automaticé los procesos de SIG mediante scripts hechos con una librería propia en Python.',
+        'Administro el espacio de trabajo interno en SharePoint, el sitio web corporativo y las redes sociales.',
+        'Doy soporte técnico a los equipos de cómputo y de oficina.'
+      ]
+    },
+    {
+      place: 'Desarrollador Web Freelance',
+      role: 'Desarrollo Web y Sistemas Embebidos',
+      when: 'Enero 2022 a junio 2024',
+      tasks: [
+        'Construí sitios web para negocios locales con WordPress, del diseño al mantenimiento.',
+        'Fabriqué dispositivos de propósito específico con Arduino y Raspberry Pi Pico.',
+        'Produje y edité contenido gráfico y audiovisual.'
+      ]
+    },
+    {
+      place: 'BudaCat',
+      role: 'Desarrollador de Aplicaciones Android',
+      where: 'El Grullo, Jalisco',
+      when: 'Septiembre 2018 a enero 2022',
+      tasks: [
+        'Desarrollé y publiqué aplicaciones Android, del código a la identidad visual y los gráficos de tienda, con más de 4 millones de descargas y 4.5 estrellas en promedio.',
+        'Gestioné las campañas publicitarias en Google Ads.'
+      ]
+    },
+    {
+      place: 'Comex',
+      role: 'Encargado de Tienda',
+      where: 'Autlán de Navarro, Jalisco',
+      when: 'Agosto 2014 a abril 2016',
+      tasks: [
+        'Administré la operación diaria de la sucursal: atención a clientes, inventario, caja y facturación electrónica.'
+      ]
+    }
+  ]
+
+  const skills = [
+    ['Lenguajes', 'JavaScript, TypeScript, Python, Dart, HTML, CSS, Bash, VBA'],
+    [
+      'Frameworks',
+      'React, Vue.js, Svelte, Node.js, Capacitor, Electron, Toga/Briefcase, Flutter'
+    ],
+    ['Sistemas operativos', 'GNU/Linux, Windows, macOS'],
+    [
+      'Herramientas',
+      'Git, Visual Studio Code, Android Studio, Raspberry Pi Pico, Arduino'
+    ],
+    ['IA', 'ONNX Runtime, llama.cpp'],
+    ['Diseño y edición', 'GIMP, Inkscape, Kdenlive, Audacity, Canva'],
+    ['Ofimática', 'Microsoft Office, LibreOffice'],
+    ['Administración de TI', 'Microsoft 365, SharePoint'],
+    ['SIG', 'ArcGIS, QGIS'],
+    ['Idiomas', 'Español (nativo), Inglés (avanzado)']
+  ]
+</script>
+
 <svelte:head>
-  <title>Antruc</title>
+  <title>Antonio Rubio Castañeda</title>
+  <meta
+    name="description"
+    content="CV de Antonio Rubio Castañeda, desarrollador web, Android y SIG."
+  />
 </svelte:head>
 
 <main>
-  <picture>
-    <source srcset="/img/logo-dark.svg" media="(prefers-color-scheme: dark)" />
-    <img src="/img/logo-light.svg" alt="Antruc" width="360" height="360" />
-  </picture>
-  <nav>
-    <a class="button" href="https://github.com/antruc" target="_blank">GitHub</a>
-    <a class="button" href="/cv.pdf" target="_blank">CV</a>
-  </nav>
+  <header>
+    <div class="who">
+      <picture>
+        <source
+          srcset="/img/logo-dark.svg"
+          media="(prefers-color-scheme: dark)"
+        />
+        <img src="/img/logo-light.svg" alt="" width="56" height="56" />
+      </picture>
+      <div>
+        <h1>Antonio Rubio Castañeda</h1>
+        <p class="mono">Desarrollador web, Android y SIG</p>
+      </div>
+    </div>
+    <nav>
+      <a class="button" href="/cv.pdf" target="_blank">Descargar CV</a>
+      <a class="button outline" href="https://github.com/antruc" target="_blank"
+        >GitHub</a
+      >
+    </nav>
+  </header>
+
+  <p class="links mono">
+    <a href="mailto:admin@antruc.dev">admin@antruc.dev</a>
+  </p>
+
+  <p>
+    Soy desarrollador autodidacta con más de ocho años de experiencia en
+    programación web y Android. Actualmente dirijo el área de informática de
+    CONSAEFA, donde automatizo procesos, administro la infraestructura y
+    desarrollo software.
+  </p>
+
+  <h2>Proyectos</h2>
+  <div class="projects">
+    {#each projects as p (p.name)}
+      <a
+        class="card"
+        href={p.href}
+        target={p.href.startsWith('http') ? '_blank' : undefined}
+      >
+        <h3>{p.name}</h3>
+        <small>{p.text}</small>
+        <div>
+          {#each p.tags as tag (tag)}
+            <span class="badge outline">{tag}</span>
+          {/each}
+        </div>
+      </a>
+    {/each}
+  </div>
+
+  <h2>Experiencia</h2>
+  {#each jobs as job (job.place)}
+    <article>
+      <div class="row">
+        <h3>{job.place}</h3>
+        <span class="mono">{job.when}</span>
+      </div>
+      <p class="muted">{job.role}{job.where ? `, ${job.where}` : ''}</p>
+      <ul>
+        {#each job.tasks as task (task)}
+          <li>{task}</li>
+        {/each}
+      </ul>
+    </article>
+  {/each}
+
+  <h2>Conocimientos</h2>
+  <dl>
+    {#each skills as [label, value] (label)}
+      <div>
+        <dt class="mono">{label}</dt>
+        <dd>{value}</dd>
+      </div>
+    {/each}
+  </dl>
 </main>
 
 <style>
-  main {
-    min-height: 85vh;
+  header {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 5vh;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .who {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .who img {
+    flex: none;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--text-2);
   }
 
   nav {
     display: flex;
-    gap: 1rem;
+    gap: var(--space-2);
   }
 
-  .button {
-    width: 8rem;
+  .mono {
+    font-family: var(--font-mono);
+    font-size: var(--text-7);
+    color: var(--muted-foreground);
+  }
+
+  .muted {
+    color: var(--muted-foreground);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin: var(--space-6) 0;
+  }
+
+  .links a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-4);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    transition: border-color var(--transition-fast);
+  }
+
+  .card:hover {
+    color: var(--card-foreground);
+    border-color: var(--foreground);
+  }
+
+  .card h3 {
+    margin: 0;
+    font-size: var(--text-4);
+  }
+
+  .card small {
+    color: var(--muted-foreground);
+    flex: 1;
+  }
+
+  .badge {
+    margin: 0 var(--space-1) var(--space-1) 0;
+  }
+
+  article + article {
+    margin-top: var(--space-6);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--space-4);
+  }
+
+  .row h3 {
+    margin: 0;
+    font-size: var(--text-4);
+  }
+
+  article p {
+    margin: 0 0 var(--space-2);
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-4);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  /* Buttons fill the row on narrow screens */
+  @media (max-width: 30rem) {
+    nav {
+      width: 100%;
+    }
+
+    nav .button {
+      flex: 1;
+    }
   }
 </style>

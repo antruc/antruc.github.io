@@ -150,7 +150,7 @@
           {/each}
         </div>
         <a
-          class="button outline small"
+          class="button outline"
           href={p.href}
           target={p.href.startsWith('http') ? '_blank' : undefined}
           >{p.cta ?? 'Ver proyecto'}</a

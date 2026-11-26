@@ -3,6 +3,22 @@
   --foreground: light-dark(#161616, #fefefe);
   --primary: light-dark(#161616, #fefefe);
   --primary-foreground: light-dark(#fefefe, #161616);
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --muted: light-dark(#f3f3f3, #1f1f1f);
+  --muted-foreground: light-dark(#5f5f5f, #a3a3a3);
+  --faint: var(--muted);
+  --border: light-dark(#e4e4e4, #2e2e2e);
   --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+img {
+  height: auto;
+}
+
+main {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-4);
 }

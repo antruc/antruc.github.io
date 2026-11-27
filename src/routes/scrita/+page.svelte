@@ -1,6 +1,9 @@
 <script>
   import Project from '#lib/Project.svelte'
 
+  const repo = 'https://github.com/antruc/scrita'
+  const play = 'https://play.google.com/store/apps/details?id=dev.antruc.scrita'
+
   const transcript = `Fecha: 2026-10-09 10:32
 Duración: 00:42:17
 Participantes: Entrevistador, Lucía
@@ -19,7 +22,7 @@ Claro, mi nombre es...`
     ['Separa hablantes', 'Distingue de 1 a 6 voces y te deja ponerles nombre.'],
     [
       '25 idiomas',
-      'Un solo modelo, NVIDIA Parakeet TDT 0.6B v3, con puntuación y detección del idioma.'
+      'Español, inglés y otros 23 idiomas europeos, con puntuación y detección automática del idioma.'
     ],
     [
       'Graba o importa',
@@ -31,38 +34,122 @@ Claro, mi nombre es...`
     ],
     [
       'Edita y exporta',
-      'Corrige texto y hablantes con deshacer, y exporta a .txt o a subtítulos .srt.'
+      'Corrige texto y hablantes con deshacer y escucha el audio mientras revisas. Exporta a .txt o a subtítulos .srt.'
     ]
   ]
+
+  const ld = {
+    '@type': 'MobileApplication',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Android 11 o superior',
+    downloadUrl: `${repo}/releases`,
+    installUrl: play,
+    license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    keywords:
+      'transcripción sin conexión, separación de hablantes, entrevistas, Android, Parakeet, sherpa-onnx',
+    sameAs: [repo, play]
+  }
 </script>
 
 <Project
   name="Scrita"
-  tagline="Graba audio y obtén la transcripción, con quién dijo qué cuando hablan varias personas. Todo ocurre en el teléfono, sin nube."
-  tags={['Android 11+', 'Flutter', 'sherpa-onnx', 'Sin conexión', 'GPL-3.0']}
+  tagline="Graba una nota de voz, una clase, una reunión o una entrevista y obtén la transcripción, con quién dijo qué cuando hablan varias personas. Todo ocurre en el teléfono, sin nube."
+  tags={['Android 11+', 'Sin conexión', 'GPL-3.0']}
   links={[
-    {
-      label: 'Google Play',
-      href: 'https://play.google.com/store/apps/details?id=dev.antruc.scrita'
-    },
-    {
-      label: 'Descargar APK',
-      href: 'https://github.com/antruc/scrita/releases'
-    },
-    { label: 'Ver código', href: 'https://github.com/antruc/scrita' }
+    { label: 'Google Play', href: play },
+    { label: 'Descargar APK', href: `${repo}/releases` },
+    { label: 'Ver código', href: repo }
   ]}
   {features}
+  {ld}
 >
-  {#snippet demo()}
-    <pre><code>{transcript}</code></pre>
-  {/snippet}
+  <h2>Cómo se usa</h2>
+  <ol>
+    <li>
+      Abre la app. La primera vez pide permisos y descarga el modelo de voz
+      (unos 670 MB) mientras muestra un tutorial.
+    </li>
+    <li>
+      Toca <strong>Grabar</strong>. Puedes apagar la pantalla o cambiar de app.
+    </li>
+    <li>
+      Toca <strong>Terminar grabación</strong>, abre el audio, toca
+      <strong>Transcribir</strong> y elige cuántas personas hablan.
+    </li>
+    <li>
+      Toca <strong>Nombrar personas</strong> y corrige cualquier párrafo tocándolo.
+    </li>
+    <li>Comparte, copia o guarda la transcripción en Documentos.</li>
+  </ol>
+  <p>
+    Para transcribir un audio que ya tienes, toca
+    <strong>Transcribir un archivo de audio</strong> o compártelo a Scrita desde otra
+    app.
+  </p>
+
+  <h2>Instalación</h2>
+  <ul>
+    <li>
+      Desde <a href={play} target="_blank">Google Play</a>, o el APK para arm64
+      en <a href="{repo}/releases" target="_blank">GitHub</a>. Las dos versiones
+      están firmadas con llaves distintas: para cambiar de una a otra hay que
+      desinstalar primero.
+    </li>
+    <li>
+      Requiere Android 11 o superior y espacio para el modelo de unos 670 MB. La
+      app revisa el espacio libre antes de descargarlo y pregunta antes de usar
+      datos móviles.
+    </li>
+    <li>
+      Si la grabación se detiene con la pantalla apagada, quita la restricción
+      de batería a Scrita. Pasa en algunas marcas, como Xiaomi, Huawei, Oppo,
+      Vivo y algunos Samsung.
+    </li>
+  </ul>
+
+  <h2>Limitaciones</h2>
+  <ul>
+    <li>
+      Cuando dos personas hablan a la vez, el fragmento queda para una sola.
+    </li>
+    <li>Revisa a mano los números y los nombres propios.</li>
+    <li>
+      El idioma se detecta en cada frase. A veces una frase sale en otro idioma,
+      sobre todo en habla sin pausas.
+    </li>
+    <li>
+      Necesita unos 230 MB de memoria por cada hora de grabación. Solo existe
+      para Android.
+    </li>
+  </ul>
 
   <h2>Cómo funciona</h2>
   <ol>
     <li>Graba en WAV de 48 kHz directo al disco.</li>
     <li>Separa a los hablantes de toda la grabación con pyannote y TitaNet.</li>
     <li>Divide el audio en frases con Silero VAD para quitar silencios.</li>
-    <li>Transcribe cada frase con Parakeet TDT 0.6B v3.</li>
+    <li>Transcribe cada frase con NVIDIA Parakeet TDT 0.6B v3.</li>
     <li>Asigna cada palabra al hablante del turno con el que más coincide.</li>
   </ol>
+  <p>
+    Está hecha con Flutter y sherpa-onnx. En el teléfono de pruebas, una hora de
+    audio se transcribe en unos 13 minutos.
+  </p>
+
+  <h2>Ejemplo</h2>
+  <pre><code>{transcript}</code></pre>
+
+  <h2>Documentación</h2>
+  <ul>
+    <li>
+      <a href="{repo}#readme" target="_blank">README</a>: funciones, uso,
+      compilación, modelos y limitaciones.
+    </li>
+    <li>
+      <a href="{repo}/blob/main/PRIVACY.md" target="_blank"
+        >Política de privacidad</a
+      >: qué datos usa la app y por qué.
+    </li>
+  </ul>
 </Project>

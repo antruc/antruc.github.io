@@ -1,6 +1,9 @@
 <script>
   import Project from '#lib/Project.svelte'
 
+  const repo = 'https://github.com/antruc/tumba'
+  const npm = 'https://www.npmjs.com/package/tumba'
+
   const session = `$ tumba -e secrets.pdf
 ? Password: ********
 ? Confirm password: ********
@@ -11,6 +14,11 @@ $ tumba -d 3f9a1c07be.tumba
 ? Password: ********
 File decrypted successfully
 secrets.pdf created`
+
+  const usage = `tumba -e foto.jpg                 # cifra
+tumba -d 3f9a1c07be.tumba         # descifra
+tumba -e foto.jpg -o boveda       # cifra en otra carpeta
+tumba -e foto.jpg -i 2000000      # clave más fuerte`
 
   const features = [
     [
@@ -38,24 +46,72 @@ secrets.pdf created`
       'Cifra con WebCrypto, integrado en Node.js. Nada se compila al instalar.'
     ]
   ]
+
+  const ld = {
+    '@type': 'SoftwareSourceCode',
+    codeRepository: repo,
+    programmingLanguage: 'JavaScript',
+    runtimePlatform: 'Node.js 22 o superior',
+    license: 'https://opensource.org/licenses/MIT',
+    keywords: 'cifrado de archivos, AES-GCM, PBKDF2, CLI, Node.js, .tumba',
+    sameAs: [npm]
+  }
 </script>
 
 <Project
   name="tumba"
   tagline="Cifra cualquier archivo con una contraseña desde la terminal. AES-GCM 256, el nombre original oculto dentro del archivo cifrado y nada se sobrescribe."
-  tags={['Node.js 22+', 'WebCrypto', 'npm', 'MIT']}
+  tags={['Node.js 22+', 'AES-GCM 256', 'MIT']}
   links={[
-    { label: 'Ver en npm', href: 'https://www.npmjs.com/package/tumba' },
-    { label: 'Ver código', href: 'https://github.com/antruc/tumba' }
+    { label: 'Instalar', href: '#instalacion' },
+    { label: 'Ver en npm', href: npm },
+    { label: 'Ver código', href: repo }
   ]}
   {features}
+  {ld}
 >
-  {#snippet demo()}
-    <pre><code>{session}</code></pre>
-  {/snippet}
-
-  <h2>Instalación</h2>
+  <h2 id="instalacion">Instalación</h2>
+  <p>Requiere Node.js 22 o superior.</p>
   <pre><code>npm install -g tumba</code></pre>
   <p>O úsalo una vez sin instalarlo:</p>
   <pre><code>npx tumba -e archivo.png</code></pre>
+
+  <h2>Cómo se usa</h2>
+  <pre><code>{usage}</code></pre>
+  <ul>
+    <li>
+      La contraseña se pide en pantalla, dos veces al cifrar. Nunca va como
+      parámetro, así que no queda en el historial de la terminal.
+    </li>
+    <li>El archivo original no se toca.</li>
+  </ul>
+
+  <h2>¿Te mandaron un archivo .tumba?</h2>
+  <p>
+    Es un archivo cifrado con tumba. Su nombre es aleatorio, así que ni el
+    nombre ni el tipo revelan lo que contiene. Para abrirlo, instala tumba y
+    corre <code>tumba -d archivo.tumba</code> con la contraseña que se usó al cifrarlo.
+    El nombre original vuelve al descifrar.
+  </p>
+
+  <h2>Limitaciones</h2>
+  <ul>
+    <li>Un archivo a la vez. Para cifrar una carpeta, comprímela primero.</li>
+    <li>
+      Todo el archivo se carga en memoria: los cercanos a 2 GB fallan, y uno de
+      1 GB necesita unos 4 GB de RAM libre.
+    </li>
+    <li>No hay forma de recuperar una contraseña olvidada. Esa es la idea.</li>
+  </ul>
+
+  <h2>Ejemplo</h2>
+  <pre><code>{session}</code></pre>
+
+  <h2>Documentación</h2>
+  <ul>
+    <li>
+      <a href="{repo}#readme" target="_blank">README</a>: opciones, formato del
+      archivo cifrado y desarrollo.
+    </li>
+  </ul>
 </Project>

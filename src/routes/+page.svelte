@@ -16,7 +16,7 @@
       name: 'Anima',
       href: '/anima/',
       text: 'Filtra fotos y videos de cámaras trampa y se queda solo con los que tienen fauna o personas.',
-      tags: ['Python', 'ONNX']
+      tags: ['Python', 'Windows y Linux']
     },
     {
       name: 'tumba',

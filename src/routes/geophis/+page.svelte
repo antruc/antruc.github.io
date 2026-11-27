@@ -48,24 +48,14 @@ geophis a.shp b.shp c.shp kmz   # varios a la vez`
   ]
 
   const ld = {
-    '@context': 'https://schema.org',
     '@type': 'SoftwareSourceCode',
-    name: 'geophis',
-    description: tagline,
-    url: 'https://antruc.dev/geophis/',
     codeRepository: repo,
     programmingLanguage: 'Python',
     runtimePlatform: 'Python 3.11 a 3.14',
     license: 'https://www.gnu.org/licenses/gpl-3.0.html',
-    inLanguage: 'es',
     keywords:
       'SIG, GIS, forestal, geopandas, rasterio, MDE, pendiente, cuencas',
-    sameAs: ['https://pypi.org/project/geophis/'],
-    author: {
-      '@type': 'Person',
-      name: 'Antonio Rubio Castañeda',
-      url: 'https://antruc.dev/'
-    }
+    sameAs: ['https://pypi.org/project/geophis/']
   }
 </script>
 

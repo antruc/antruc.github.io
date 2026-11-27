@@ -10,8 +10,24 @@
     children
   } = $props()
 
+  // Fields shared by every project, the page adds the rest
+  const site = 'https://antruc.dev/'
+  const full = $derived(
+    ld && {
+      '@context': 'https://schema.org',
+      name,
+      description: tagline,
+      url: `${site}${name.toLowerCase()}/`,
+      inLanguage: 'es',
+      author: { '@type': 'Person', name: 'Antonio Rubio Castañeda', url: site },
+      ...ld
+    }
+  )
+
   // Escape < so the JSON cannot close the script tag
-  const jsonLd = $derived(ld && JSON.stringify(ld).replaceAll('<', '\\u003c'))
+  const jsonLd = $derived(
+    full && JSON.stringify(full).replaceAll('<', '\\u003c')
+  )
 </script>
 
 <svelte:head>

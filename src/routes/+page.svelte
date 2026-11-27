@@ -145,7 +145,7 @@
   </p>
 
   <h2>Proyectos</h2>
-  <div class="projects">
+  <div class="grid">
     {#each projects as p (p.name)}
       <div class="card">
         <h3>{p.name}</h3>
@@ -158,7 +158,9 @@
         {#if p.links}
           <nav>
             {#each p.links as link (link.href)}
-              <a class="button outline" href={link.href}>{link.label}</a>
+              <a class="button outline" href={link.href} rel="external"
+                >{link.label}</a
+              >
             {/each}
           </nav>
         {:else}
@@ -226,23 +228,12 @@
     font-size: clamp(2rem, 1.7rem + 1.4vw, 2.625rem);
   }
 
-  nav {
-    display: flex;
-    gap: var(--space-2);
-  }
-
   .muted {
     color: var(--muted-foreground);
   }
 
   .intro {
     margin-top: var(--space-6);
-  }
-
-  .projects {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    gap: var(--space-4);
   }
 
   .card {

@@ -64,7 +64,7 @@
 
   {#if features}
     <h2>Características</h2>
-    <div class="features">
+    <div class="grid">
       {#each features as [title, text] (title)}
         <div class="card">
           <h3>{title}</h3>
@@ -92,16 +92,7 @@
   }
 
   nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
     margin: var(--space-4) 0 var(--space-8);
-  }
-
-  .features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    gap: var(--space-4);
   }
 
   .card h3 {

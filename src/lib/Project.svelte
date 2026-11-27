@@ -5,7 +5,7 @@
     tags,
     links,
     features,
-    demo,
+    demo = undefined,
     ld = undefined,
     children
   } = $props()
@@ -44,7 +44,7 @@
     {/each}
   </nav>
 
-  {@render demo()}
+  {@render demo?.()}
 
   <h2>Qué hace</h2>
   <div class="features">

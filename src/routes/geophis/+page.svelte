@@ -16,6 +16,10 @@ predio = geo.calcular_superficie(predio, campo="SUP")  # hectáreas por polígon
 print(geo.superficie_total_ha(predio), "ha")
 geo.guardar(predio, "predio_utm.shp")`
 
+  const cli = `geophis predio.shp kmz          # crea predio.kmz
+geophis ruta.gpx shp            # crea ruta.shp
+geophis a.shp b.shp c.shp kmz   # varios a la vez`
+
   const features = [
     [
       'Vector y tabla',
@@ -77,10 +81,6 @@ geo.guardar(predio, "predio_utm.shp")`
   {features}
   {ld}
 >
-  {#snippet demo()}
-    <pre><code>{example}</code></pre>
-  {/snippet}
-
   <h2>Úsala con IA</h2>
   <p>
     Pídele la tarea a Claude, ChatGPT u otro asistente en español y te devuelve
@@ -124,6 +124,11 @@ geo.guardar(predio, "predio_utm.shp")`
       librerías de GDAL pueden chocar.
     </li>
   </ul>
+  <p>
+    También instala un comando de consola que convierte capas entre formatos sin
+    abrir Python:
+  </p>
+  <pre><code>{cli}</code></pre>
 
   <h2>Lo que no hace</h2>
   <p>
@@ -131,6 +136,9 @@ geo.guardar(predio, "predio_utm.shp")`
     conecta con QGIS ni ArcGIS. Solo usa internet para bajar Sentinel-2 desde
     Earth Search.
   </p>
+
+  <h2>Ejemplo</h2>
+  <pre><code>{example}</code></pre>
 
   <h2>Documentación</h2>
   <ul>

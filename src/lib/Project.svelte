@@ -44,7 +44,12 @@
         srcset="/img/logo-dark.svg"
         media="(prefers-color-scheme: dark)"
       />
-      <img src="/img/logo-light.svg" alt="Volver al inicio" width="132" height="132" />
+      <img
+        src="/img/logo-light.svg"
+        alt="Volver al inicio"
+        width="132"
+        height="132"
+      />
     </picture>
   </a>
 

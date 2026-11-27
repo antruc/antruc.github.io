@@ -78,7 +78,6 @@
 <style>
   .back {
     font-family: var(--font-mono);
-    font-size: var(--text-7);
     text-decoration: underline;
   }
 
@@ -88,7 +87,6 @@
 
   .tagline {
     font-size: var(--text-5);
-    color: var(--muted-foreground);
   }
 
   nav {

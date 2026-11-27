@@ -1,6 +1,9 @@
 <script>
   import Project from '#lib/Project.svelte'
 
+  const ask =
+    '¿Necesitas pasar a texto una entrevista, una clase o una reunión?'
+
   const repo = 'https://github.com/antruc/scrita'
   const play = 'https://play.google.com/store/apps/details?id=dev.antruc.scrita'
 
@@ -65,6 +68,10 @@ Claro, mi nombre es...`
   {ld}
 >
   <h2>Cómo se usa</h2>
+  <p>
+    <strong>{ask}</strong>
+    Grábala o abre el audio y Scrita lo transcribe en tu teléfono, separado por persona.
+  </p>
   <ol>
     <li>
       Abre la app. La primera vez pide permisos y descarga el modelo de voz

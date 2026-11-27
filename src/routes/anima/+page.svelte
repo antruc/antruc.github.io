@@ -1,6 +1,8 @@
 <script>
   import Project from '#lib/Project.svelte'
 
+  const ask = '¿Te pasa que la cámara trampa llena la tarjeta de fotos vacías?'
+
   const repo = 'https://github.com/antruc/anima'
 
   const features = [
@@ -68,25 +70,14 @@
     </div>
   {/snippet}
 
-  <h2>Cuándo usarla</h2>
-  <p>
-    El sensor de una cámara trampa también se dispara con ramas, pasto movido
-    por el viento, manchas de sol o aire caliente. Una tarjeta puede traer
-    muchas más fotos vacías que avistamientos reales.
-  </p>
-  <ul>
-    <li>La cámara se dispara por error y llena la tarjeta de fotos vacías.</li>
-    <li>
-      Tienes muchas cámaras o temporadas mezcladas y solo quieres las fotos
-      donde hay algo.
-    </li>
-    <li>
-      Necesitas una primera revisión antes de identificar especies a mano o con
-      otra herramienta.
-    </li>
-  </ul>
-
   <h2>Cómo se usa</h2>
+  <p>
+    <strong>{ask}</strong>
+    El sensor también se dispara con ramas, pasto movido por el viento, manchas de
+    sol o aire caliente. Anima copia a otra carpeta solo los archivos con fauna o
+    personas, aunque tengas muchas cámaras o temporadas mezcladas, y te deja una primera
+    revisión antes de identificar especies.
+  </p>
   <ol>
     <li>
       Presiona <strong>Entrada</strong> y elige la carpeta con las fotos y videos,

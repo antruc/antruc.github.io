@@ -1,6 +1,8 @@
 <script>
   import Project from '#lib/Project.svelte'
 
+  const ask = '¿Se puede automatizar el trabajo SIG con una IA, en español?'
+
   const repo = 'https://github.com/antruc/geophis'
   const doc = `${repo}/blob/main/src/geophis/GEOPHIS.md`
 
@@ -104,8 +106,7 @@ geophis ayuda`
 
   <h2>Úsala con IA</h2>
   <p>
-    <strong>¿Se puede automatizar el trabajo SIG con una IA, en español?</strong
-    >
+    <strong>{ask}</strong>
     Sí: pídele la tarea a Claude, ChatGPT u otro asistente en lenguaje normal y te
     devuelve un script de geophis que corres en tu equipo con tus propios datos.
   </p>

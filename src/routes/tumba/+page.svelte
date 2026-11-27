@@ -1,6 +1,11 @@
 <script>
   import Project from '#lib/Project.svelte'
 
+  const ask =
+    '¿Quieres guardar o mandar un archivo que solo abra quien sepa la contraseña?'
+
+  const received = '¿Te mandaron un archivo .tumba?'
+
   const repo = 'https://github.com/antruc/tumba'
   const npm = 'https://www.npmjs.com/package/tumba'
 
@@ -77,6 +82,11 @@ tumba -e foto.jpg -i 2000000      # clave más fuerte`
   <pre><code>npx tumba -e archivo.png</code></pre>
 
   <h2>Cómo se usa</h2>
+  <p>
+    <strong>{ask}</strong>
+    Cífralo desde la terminal: tumba pide la contraseña y crea un archivo .tumba con
+    nombre aleatorio.
+  </p>
   <pre><code>{usage}</code></pre>
   <ul>
     <li>
@@ -85,13 +95,13 @@ tumba -e foto.jpg -i 2000000      # clave más fuerte`
     </li>
     <li>El archivo original no se toca.</li>
   </ul>
-
-  <h2>¿Te mandaron un archivo .tumba?</h2>
-  <p>
-    Es un archivo cifrado con tumba. Su nombre es aleatorio, así que ni el
-    nombre ni el tipo revelan lo que contiene. Para abrirlo, instala tumba y
-    corre <code>tumba -d archivo.tumba</code> con la contraseña que se usó al cifrarlo.
-    El nombre original vuelve al descifrar.
+  <p id="archivo-tumba">
+    <strong>{received}</strong>
+    Es un archivo cifrado con tumba. Su nombre es aleatorio, así que ni el nombre
+    ni el tipo revelan lo que contiene. Para abrirlo sin instalar tumba, corre
+    <code>npx tumba -d archivo.tumba</code> con la contraseña que se usó al
+    cifrarlo, o <code>tumba -d archivo.tumba</code> si ya lo instalaste. El nombre
+    original vuelve al descifrar.
   </p>
 
   <h2>Limitaciones</h2>

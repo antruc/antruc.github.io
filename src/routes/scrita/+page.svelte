@@ -44,7 +44,7 @@ Claro, mi nombre es...`
     operatingSystem: 'Android 11 o superior',
     downloadUrl: `${repo}/releases`,
     installUrl: play,
-    license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+    license: 'https://spdx.org/licenses/GPL-3.0-or-later.html',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     keywords:
       'transcripción sin conexión, separación de hablantes, entrevistas, Android, Parakeet, sherpa-onnx',
@@ -55,7 +55,7 @@ Claro, mi nombre es...`
 <Project
   name="Scrita"
   tagline="Graba una nota de voz, una clase, una reunión o una entrevista y obtén la transcripción, con quién dijo qué cuando hablan varias personas. Todo ocurre en el teléfono, sin nube."
-  tags={['Android 11+', 'Sin conexión', 'GPL-3.0']}
+  tags={['Android 11+', 'Sin conexión', 'GPL-3.0 o posterior']}
   links={[
     { label: 'Google Play', href: play },
     { label: 'Descargar APK', href: `${repo}/releases` },

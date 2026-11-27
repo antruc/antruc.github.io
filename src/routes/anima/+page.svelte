@@ -32,7 +32,7 @@
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Windows, Linux',
     downloadUrl: `${repo}/releases`,
-    license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+    license: 'https://spdx.org/licenses/GPL-3.0-or-later.html',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     keywords:
       'cámaras trampa, fototrampeo, fotos vacías, MegaDetector, fauna, sin conexión',
@@ -43,7 +43,7 @@
 <Project
   name="Anima"
   tagline="Ordena fotos y videos de cámaras trampa: se queda solo con los que tienen un animal o una persona y deja fuera los disparos vacíos. Funciona sin conexión en tu computadora con MegaDetector v6."
-  tags={['Windows y Linux', 'Sin conexión', 'GPL-3.0']}
+  tags={['Windows y Linux', 'Sin conexión', 'GPL-3.0 o posterior']}
   links={[
     { label: 'Descargar', href: `${repo}/releases` },
     { label: 'Ver código', href: repo }

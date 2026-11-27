@@ -16,35 +16,33 @@ predio = geo.calcular_superficie(predio, campo="SUP")  # hectáreas por polígon
 print(geo.superficie_total_ha(predio), "ha")
 geo.guardar(predio, "predio_utm.shp")`
 
+  const install = `pip install geophis
+python -c "import geophis; print(geophis.__version__)"  # comprueba
+pip install -U geophis                                   # actualiza`
+
   const cli = `geophis predio.shp kmz          # crea predio.kmz
 geophis ruta.gpx shp            # crea ruta.shp
-geophis a.shp b.shp c.shp kmz   # varios a la vez`
+geophis a.shp b.shp c.shp kmz   # varios a la vez
+geophis ayuda`
 
-  const features = [
+  const about = [
     [
-      'Vector y tabla',
-      'Carga y guarda shp, gpkg, geojson, gpx, kml, kmz, CSV y Excel. Recorta, disuelve, une y calcula superficies.'
+      'Cubre',
+      'Vector y tabla, MDE desde curvas de nivel, pendiente, clases por rangos, índices de vegetación, rutas, hidrología y Sentinel-2.'
     ],
     [
-      'Ráster y terreno',
-      'Modelo de elevación desde curvas de nivel, pendiente, clases por rangos sin moteado, índices de vegetación y rutas sobre el terreno.'
+      'Úsala cuando',
+      'Repites el mismo proceso en cada predio, o cambia un dato y hay que rehacer el MDE, la pendiente y las superficies.'
     ],
     [
-      'Hidrología',
-      'Flujo, red de drenaje, orden de cauces, cuencas y microcuencas.'
+      'Te protege de',
+      'Capas en CRS distintos, superficies viejas después de recortar, huecos entre clases y terreno inventado fuera de las curvas.'
     ],
     [
-      'Sentinel-2',
-      'La imagen más limpia de una temporada sobre el predio, sin cuenta ni token, con la cita obligatoria y una lámina de revisión.'
+      'Cifras',
+      'Resolución, umbrales y superficie mínima se miden de tus datos, y la consola dice de dónde salió cada número.'
     ],
-    [
-      'Cifras defendibles',
-      'Resolución, umbrales y superficie mínima se miden de tus datos o salen de lo que declaras. La consola dice de dónde salió cada número.'
-    ],
-    [
-      'Errores que no pasan en silencio',
-      'Alinea capas en CRS distintos, avisa si la superficie ya no corresponde, mide los huecos entre clases y no inventa terreno fuera de las curvas.'
-    ]
+    ['Errores', 'En español, con qué falló y cómo arreglarlo.']
   ]
 
   const ld = {
@@ -52,7 +50,7 @@ geophis a.shp b.shp c.shp kmz   # varios a la vez`
     codeRepository: repo,
     programmingLanguage: 'Python',
     runtimePlatform: 'Python 3.11 a 3.14',
-    license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+    license: 'https://spdx.org/licenses/GPL-3.0-or-later.html',
     keywords:
       'SIG, GIS, forestal, geopandas, rasterio, MDE, pendiente, cuencas',
     sameAs: ['https://pypi.org/project/geophis/']
@@ -62,19 +60,54 @@ geophis a.shp b.shp c.shp kmz   # varios a la vez`
 <Project
   name="geophis"
   {tagline}
-  tags={['Python 3.11 a 3.14', 'API en español', 'GPL-3.0']}
+  tags={['Python 3.11 a 3.14', 'API en español', 'GPL-3.0 o posterior']}
   links={[
     { label: 'Instalar', href: '#instalacion' },
     { label: 'Ver en PyPI', href: 'https://pypi.org/project/geophis/' },
     { label: 'Ver código', href: repo }
   ]}
-  {features}
   {ld}
 >
+  <h2>Para qué sirve</h2>
+  <p>
+    Para automatizar el trabajo forestal y territorial que termina en un
+    entregable: shapefiles, rásters y cifras de superficie. En vez de repetir
+    clics en QGIS o ArcGIS, escribes un script que se lee como la tarea y lo
+    vuelves a correr cuando cambia un dato.
+  </p>
+  <dl>
+    {#each about as [label, text] (label)}
+      <div>
+        <dt>{label}</dt>
+        <dd>{text}</dd>
+      </div>
+    {/each}
+  </dl>
+
+  <h2 id="instalacion">Instalación</h2>
+  <pre><code>{install}</code></pre>
+  <ul>
+    <li>
+      Requiere Python 3.11 a 3.14. Por debajo usa geopandas, rasterio y otras
+      librerías, que se instalan solas.
+    </li>
+    <li>
+      En Windows, si <code>pip</code> no se reconoce, usa
+      <code>py -m pip install geophis</code>.
+    </li>
+    <li>
+      Si tienes ArcGIS o QGIS, instala geophis en un Python propio (de
+      python.org), no en el que trae ese programa: sus librerías de GDAL pueden
+      chocar.
+    </li>
+  </ul>
+
   <h2>Úsala con IA</h2>
   <p>
-    Pídele la tarea a Claude, ChatGPT u otro asistente en español y te devuelve
-    un script de geophis que corres en tu equipo con tus propios datos.
+    <strong>¿Se puede automatizar el trabajo SIG con una IA, en español?</strong
+    >
+    Sí: pídele la tarea a Claude, ChatGPT u otro asistente en lenguaje normal y te
+    devuelve un script de geophis que corres en tu equipo con tus propios datos.
   </p>
   <ol>
     <li>
@@ -94,31 +127,35 @@ geophis a.shp b.shp c.shp kmz   # varios a la vez`
   <p>
     Con un agente que ejecuta código, como Claude Code, Codex, Cursor, Gemini
     CLI o GitHub Copilot, instala el skill una vez. El agente escribe el script,
-    lo corre y lee la salida por su cuenta. Requiere Node.js 22.20 o superior.
+    lo corre y lee la salida por su cuenta. El skill lee el GEOPHIS.md del
+    paquete instalado, así que siempre corresponde a tu versión de geophis.
+    Requiere Node.js 22.20 o superior.
   </p>
   <pre><code>npx skills add antruc/geophis -g</code></pre>
-
-  <h2 id="instalacion">Instalación</h2>
-  <pre><code>pip install geophis</code></pre>
-  <ul>
-    <li>
-      Requiere Python 3.11 a 3.14. Por debajo usa geopandas y rasterio, que se
-      instalan solos.
-    </li>
-    <li>
-      En Windows, si <code>pip</code> no se reconoce, usa
-      <code>py -m pip install geophis</code>.
-    </li>
-    <li>
-      Si tienes ArcGIS o QGIS, instálala en un Python propio de python.org: sus
-      librerías de GDAL pueden chocar.
-    </li>
-  </ul>
   <p>
-    También instala un comando de consola que convierte capas entre formatos sin
-    abrir Python:
+    Sin Node.js, copia la carpeta
+    <a href="{repo}/tree/main/skills/geophis" target="_blank">skills/geophis</a>
+    a <code>~/.claude/skills/</code> en Claude Code o a
+    <code>~/.agents/skills/</code> en los demás agentes.
+  </p>
+
+  <h2>Comando de consola</h2>
+  <p>
+    Al instalar geophis también queda un comando que convierte capas entre
+    formatos:
   </p>
   <pre><code>{cli}</code></pre>
+  <ul>
+    <li>Acepta shp, gpkg, geojson, gpx, kml y kmz.</li>
+    <li>
+      La salida queda en la misma carpeta, con el mismo nombre y la extensión
+      nueva.
+    </li>
+    <li>
+      Si la salida ya existe, pregunta antes de sobrescribir. Con
+      <code>--si</code> sobrescribe sin preguntar.
+    </li>
+  </ul>
 
   <h2>Lo que no hace</h2>
   <p>
@@ -144,6 +181,13 @@ geophis a.shp b.shp c.shp kmz   # varios a la vez`
     <li>
       <a href="{repo}/tree/main/ejemplos" target="_blank">ejemplos</a>: scripts
       completos de caminos, hidrología y MDE.
+    </li>
+    <li>
+      <a href="{repo}/blob/main/docs/NORMAS.md" target="_blank">NORMAS.md</a>:
+      opcional. Un ejemplo de normas de trabajo para que la IA siga las de tu
+      equipo: dónde entregar los scripts, cómo nombrarlos y cuándo correr el
+      proceso. Se adapta y se pega en las instrucciones del proyecto, o se
+      guarda como AGENTS.md con un agente.
     </li>
     <li>
       <a href="{repo}/blob/main/docs/DECISIONES.md" target="_blank"

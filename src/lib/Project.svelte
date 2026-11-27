@@ -4,7 +4,7 @@
     tagline,
     tags,
     links,
-    features,
+    features = undefined,
     demo = undefined,
     ld = undefined,
     children
@@ -62,15 +62,17 @@
 
   {@render demo?.()}
 
-  <h2>Qué hace</h2>
-  <div class="features">
-    {#each features as [title, text] (title)}
-      <div class="card">
-        <h3>{title}</h3>
-        <small>{text}</small>
-      </div>
-    {/each}
-  </div>
+  {#if features}
+    <h2>Características</h2>
+    <div class="features">
+      {#each features as [title, text] (title)}
+        <div class="card">
+          <h3>{title}</h3>
+          <small>{text}</small>
+        </div>
+      {/each}
+    </div>
+  {/if}
 
   {@render children?.()}
 </main>

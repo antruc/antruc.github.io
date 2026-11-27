@@ -40,8 +40,29 @@ img {
   height: auto;
 }
 
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-4);
+}
+
+dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-7);
+  color: var(--muted-foreground);
+}
+
+dd {
+  margin: 0;
+}
+
 main {
   max-width: 48rem;
   margin-inline: auto;
-  padding: var(--space-8) var(--space-4);
+  padding: var(--space-8) var(--space-4) var(--space-12);
+}
+
+/* The bottom gap comes from the padding alone, whatever element ends the page */
+main > :last-child {
+  margin-bottom: 0;
 }

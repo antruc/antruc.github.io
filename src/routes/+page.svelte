@@ -3,7 +3,7 @@
     {
       name: 'geophis',
       href: '/geophis/',
-      text: 'Librería de Python que convierte procesos SIG repetitivos en scripts que una IA puede escribir por ti.',
+      text: 'Librería de Python que automatiza procesos SIG repetitivos mediante scripts que una IA puede escribir por ti.',
       tags: ['Python', 'PyPI']
     },
     {
@@ -30,6 +30,15 @@
       text: 'App musical para Android con dieciocho instrumentos y más de un millón de descargas.',
       tags: ['Android', 'Google Play'],
       cta: 'Ver en Google Play'
+    },
+    {
+      name: 'Herramientas web',
+      text: 'Notes para escribir notas que se guardan en tu navegador y Kaomoji para copiar emoticonos japoneses con un click.',
+      tags: ['Web', 'Sin instalación'],
+      links: [
+        { label: 'Abrir Notes', href: '/notes/' },
+        { label: 'Abrir Kaomoji', href: '/kaomoji/' }
+      ]
     }
   ]
 
@@ -146,12 +155,20 @@
             <span class="badge outline">{tag}</span>
           {/each}
         </div>
-        <a
-          class="button outline"
-          href={p.href}
-          target={p.href.startsWith('http') ? '_blank' : undefined}
-          >{p.cta ?? 'Ver proyecto'}</a
-        >
+        {#if p.links}
+          <nav>
+            {#each p.links as link (link.href)}
+              <a class="button outline" href={link.href}>{link.label}</a>
+            {/each}
+          </nav>
+        {:else}
+          <a
+            class="button outline stretch"
+            href={p.href}
+            target={p.href.startsWith('http') ? '_blank' : undefined}
+            >{p.cta ?? 'Ver proyecto'}</a
+          >
+        {/if}
       </div>
     {/each}
   </div>
@@ -178,7 +195,7 @@
   <dl>
     {#each skills as [label, value] (label)}
       <div>
-        <dt class="mono">{label}</dt>
+        <dt>{label}</dt>
         <dd>{value}</dd>
       </div>
     {/each}
@@ -214,12 +231,6 @@
     gap: var(--space-2);
   }
 
-  .mono {
-    font-family: var(--font-mono);
-    font-size: var(--text-7);
-    color: var(--muted-foreground);
-  }
-
   .muted {
     color: var(--muted-foreground);
   }
@@ -244,28 +255,29 @@
       transform var(--transition-fast);
   }
 
-  .card:hover {
+  .card:has(.stretch):hover {
     border-color: var(--foreground);
   }
 
-  .card .button {
+  .card > .button,
+  .card nav {
     align-self: flex-start;
     margin-top: var(--space-2);
   }
 
   /* Stretch the link over the card so the whole card stays clickable */
-  .card .button::after {
+  .stretch::after {
     content: '';
     position: absolute;
     inset: 0;
   }
 
   /* A transform on the link shrinks the overlay to the button mid-click, so the press moves the card */
-  .card .button:active {
+  .stretch:active {
     transform: none;
   }
 
-  .card:active {
+  .card:has(.stretch):active {
     transform: translate(1px, 1px);
   }
 
@@ -292,16 +304,6 @@
 
   article p {
     margin: 0 0 var(--space-2);
-  }
-
-  dl {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    gap: var(--space-4);
-  }
-
-  dd {
-    margin: 0;
   }
 
   /* Buttons fill the row on narrow screens */

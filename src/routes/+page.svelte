@@ -259,17 +259,12 @@
     inset: 0;
   }
 
-  h2 {
-    font-family: var(--font-mono);
-  }
-
   h3 {
     margin: 0;
     font-size: var(--text-4);
   }
 
   .card small {
-    color: var(--muted-foreground);
     flex: 1;
   }
 

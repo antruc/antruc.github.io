@@ -81,8 +81,4 @@
     margin: 0 0 var(--space-1);
     font-size: var(--text-5);
   }
-
-  .card small {
-    color: var(--muted-foreground);
-  }
 </style>

@@ -53,23 +53,6 @@
   {features}
   {ld}
 >
-  {#snippet demo()}
-    <div class="shots">
-      <img
-        src="/img/anima/anima-linux.png"
-        alt="Ventana de Anima en Linux con los botones Input, Output y Process"
-        width="454"
-        height="273"
-      />
-      <img
-        src="/img/anima/anima-windows.png"
-        alt="Ventana de Anima en Windows con los botones Input, Output y Process"
-        width="454"
-        height="273"
-      />
-    </div>
-  {/snippet}
-
   <h2>Cómo se usa</h2>
   <p>
     <strong>{ask}</strong>
@@ -122,6 +105,22 @@
       macOS.
     </li>
   </ul>
+
+  <h2>Ejemplo</h2>
+  <div class="shots">
+    <img
+      src="/img/anima/anima-linux.png"
+      alt="Ventana de Anima en Linux con los botones Input, Output y Process"
+      width="454"
+      height="273"
+    />
+    <img
+      src="/img/anima/anima-windows.png"
+      alt="Ventana de Anima en Windows con los botones Input, Output y Process"
+      width="454"
+      height="273"
+    />
+  </div>
 
   <h2>Documentación</h2>
   <ul>

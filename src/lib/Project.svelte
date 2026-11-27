@@ -1,10 +1,25 @@
 <script>
-  let { name, tagline, tags, links, features, demo, children } = $props()
+  let {
+    name,
+    tagline,
+    tags,
+    links,
+    features,
+    demo,
+    ld = undefined,
+    children
+  } = $props()
+
+  // Escape < so the JSON cannot close the script tag
+  const jsonLd = $derived(ld && JSON.stringify(ld).replaceAll('<', '\\u003c'))
 </script>
 
 <svelte:head>
   <title>{name} | Antonio Rubio Castañeda</title>
   <meta name="description" content={tagline} />
+  {#if jsonLd}
+    {@html `<script type="application/ld+json">${jsonLd}</` + `script>`}
+  {/if}
 </svelte:head>
 
 <main>
@@ -19,7 +34,11 @@
   </div>
   <nav>
     {#each links as link, i (link.href)}
-      <a class="button" class:outline={i > 0} href={link.href} target="_blank"
+      <a
+        class="button"
+        class:outline={i > 0}
+        href={link.href}
+        target={link.href.startsWith('http') ? '_blank' : undefined}
         >{link.label}</a
       >
     {/each}

@@ -69,7 +69,11 @@ main {
   padding: var(--space-8) var(--space-4) var(--space-12);
 }
 
-/* The bottom gap comes from the padding alone, whatever element ends the page */
+/* The outer gaps come from the padding alone, whatever element starts or ends the page */
+main > :first-child {
+  margin-top: 0;
+}
+
 main > :last-child {
   margin-bottom: 0;
 }

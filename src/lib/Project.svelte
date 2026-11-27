@@ -39,7 +39,15 @@
 </svelte:head>
 
 <main>
-  <a class="back" href="/">Volver al inicio</a>
+  <a class="home" href="/">
+    <picture>
+      <source
+        srcset="/img/logo-dark.svg"
+        media="(prefers-color-scheme: dark)"
+      />
+      <img src="/img/logo-light.svg" alt="Volver al inicio" width="132" height="132" />
+    </picture>
+  </a>
 
   <h1>{name}</h1>
   <p class="tagline">{tagline}</p>
@@ -78,9 +86,14 @@
 </main>
 
 <style>
-  .back {
-    font-family: var(--font-mono);
-    text-decoration: underline;
+  .home {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+  }
+
+  .home img {
+    display: block;
   }
 
   h1 {

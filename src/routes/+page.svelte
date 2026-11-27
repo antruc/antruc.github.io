@@ -239,7 +239,9 @@
     flex-direction: column;
     gap: var(--space-2);
     position: relative;
-    transition: border-color var(--transition-fast);
+    transition:
+      border-color var(--transition-fast),
+      transform var(--transition-fast);
   }
 
   .card:hover {
@@ -256,6 +258,15 @@
     content: '';
     position: absolute;
     inset: 0;
+  }
+
+  /* A transform on the link shrinks the overlay to the button mid-click, so the press moves the card */
+  .card .button:active {
+    transform: none;
+  }
+
+  .card:active {
+    transform: translate(1px, 1px);
   }
 
   h3 {

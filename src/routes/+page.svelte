@@ -239,7 +239,6 @@
     flex-direction: column;
     gap: var(--space-2);
     position: relative;
-    padding: var(--space-5);
     transition: border-color var(--transition-fast);
   }
 
@@ -266,10 +265,6 @@
 
   .card small {
     flex: 1;
-  }
-
-  .badge {
-    margin: 0 var(--space-1) var(--space-1) 0;
   }
 
   article + article {

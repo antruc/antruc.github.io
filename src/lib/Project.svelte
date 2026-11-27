@@ -91,10 +91,6 @@
     color: var(--muted-foreground);
   }
 
-  .badge {
-    margin: 0 var(--space-1) var(--space-1) 0;
-  }
-
   nav {
     display: flex;
     flex-wrap: wrap;
@@ -106,10 +102,6 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
     gap: var(--space-4);
-  }
-
-  .card {
-    padding: var(--space-5);
   }
 
   .card h3 {

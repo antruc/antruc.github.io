@@ -44,7 +44,7 @@
 
 <Project
   name="Anima"
-  tagline="Ordena fotos y videos de cámaras trampa: se queda solo con los que tienen un animal o una persona y deja fuera los disparos vacíos. Funciona sin conexión en tu computadora con MegaDetector v6."
+  tagline="Ordena fotos y videos de cámaras trampa: aparta solo los que tienen un animal o una persona y deja fuera los disparos vacíos. Funciona sin conexión en tu computadora, con MegaDetector v6."
   tags={['Windows y Linux', 'Sin conexión', 'GPL-3.0 o posterior']}
   links={[
     { label: 'Descargar', href: `${repo}/releases` },

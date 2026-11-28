@@ -7,7 +7,7 @@
   const doc = `${repo}/blob/main/src/geophis/GEOPHIS.md`
 
   const tagline =
-    'Una función en español por cada tarea SIG del trabajo forestal y territorial, del shapefile y las curvas de nivel a las hectáreas por clase. Scripts que se leen como la tarea y que una IA puede escribir por ti.'
+    'Librería de Python con una función en español por cada tarea SIG, del trabajo forestal y territorial, del shapefile y las curvas de nivel a las hectáreas por clase. Scripts que se leen como la tarea y que una IA puede escribir por ti.'
 
   const example = `import geophis as geo
 
@@ -44,7 +44,11 @@ geophis ayuda`
       'Cifras',
       'Resolución, umbrales y superficie mínima se miden de tus datos, y la consola dice de dónde salió cada número.'
     ],
-    ['Errores', 'En español, con qué falló y cómo arreglarlo.']
+    ['Errores', 'En español, con qué falló y cómo arreglarlo.'],
+    [
+      'Lo que no hace',
+      'No clasifica imágenes de satélite, no geocodifica direcciones y no se conecta con QGIS ni ArcGIS. Solo usa internet para bajar Sentinel-2 desde Earth Search.'
+    ]
   ]
 
   const ld = {
@@ -157,13 +161,6 @@ geophis ayuda`
       <code>--si</code> sobrescribe sin preguntar.
     </li>
   </ul>
-
-  <h2>Lo que no hace</h2>
-  <p>
-    No clasifica imágenes de satélite, no geocodifica direcciones y no se
-    conecta con QGIS ni ArcGIS. Solo usa internet para bajar Sentinel-2 desde
-    Earth Search.
-  </p>
 
   <h2>Ejemplo</h2>
   <pre><code>{example}</code></pre>

@@ -107,7 +107,7 @@
   }
 
   nav {
-    margin: var(--space-4) 0 var(--space-8);
+    margin-block: var(--space-6);
   }
 
   .card h3 {

@@ -210,7 +210,7 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-4);
+    gap: var(--space-6) var(--space-4);
   }
 
   .who {
@@ -234,6 +234,7 @@
 
   .intro {
     margin-top: var(--space-6);
+    font-size: var(--text-5);
   }
 
   .card {

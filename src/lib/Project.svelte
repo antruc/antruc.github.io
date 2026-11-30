@@ -30,7 +30,7 @@
 </script>
 
 <svelte:head>
-  <title>{name} | Antonio Rubio Castañeda</title>
+  <title>{name}</title>
   <meta name="description" content={tagline} />
   {#if jsonLd}
     {@html `<script type="application/ld+json">${jsonLd}</` + `script>`}

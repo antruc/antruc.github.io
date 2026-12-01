@@ -1,0 +1,36 @@
+# Antonio Rubio Castañeda
+
+> CV y proyectos de Antonio Rubio Castañeda, desarrollador autodidacta de web, Android y SIG en Jalisco, México. Responsable de Informática en CONSAEFA S.C. desde 2024. Sus proyectos son software libre, funcionan sin conexión y están en español.
+
+- Contacto: admin@antruc.dev
+- GitHub: https://github.com/antruc
+- Experiencia: CONSAEFA S.C. (2024 a la fecha), desarrollo web freelance y sistemas embebidos (2022 a 2024), aplicaciones Android en BudaCat con más de 4 millones de descargas (2018 a 2022)
+- Lenguajes: JavaScript, TypeScript, Python, Dart, HTML, CSS, Bash, VBA
+
+## CV
+
+- [Inicio](https://antruc.dev/): proyectos, experiencia y conocimientos
+- [CV en PDF](https://antruc.dev/cv.pdf): versión imprimible
+- [CV en LaTeX](https://antruc.dev/cv.tex): fuente del PDF, en texto plano
+
+## Proyectos
+
+- [geophis](https://antruc.dev/geophis/): librería de Python con una función en español por cada tarea SIG, pensada para que una IA escriba los scripts. `pip install geophis`. GPL-3.0 o posterior
+- [Scrita](https://antruc.dev/scrita/): app Android que transcribe audio sin conexión y separa hasta seis hablantes, con Parakeet y sherpa-onnx. GPL-3.0 o posterior
+- [Anima](https://antruc.dev/anima/): app de escritorio para Windows y Linux que aparta las fotos y videos de cámaras trampa con fauna o personas, con MegaDetector v6. GPL-3.0 o posterior
+- [tumba](https://antruc.dev/tumba/): CLI de Node.js que cifra archivos con AES-GCM 256 y oculta su nombre. `npm install -g tumba`. MIT
+
+## Documentación
+
+- [GEOPHIS.md](https://raw.githubusercontent.com/antruc/geophis/main/src/geophis/GEOPHIS.md): referencia completa de geophis para personas y para IA, con firmas, reglas y recetas
+- [geophis API.md](https://raw.githubusercontent.com/antruc/geophis/main/docs/API.md): índice de funciones por nombre
+- [Scrita README](https://raw.githubusercontent.com/antruc/scrita/main/README.md): funciones, compilación, modelos y limitaciones
+- [Anima README](https://raw.githubusercontent.com/antruc/anima/main/README.md): uso, compilación y ajuste de sensibilidad
+- [tumba README](https://raw.githubusercontent.com/antruc/tumba/main/README.md): opciones y formato del archivo cifrado
+
+## Optional
+
+- [Bongo Cat](https://play.google.com/store/apps/details?id=bmf.bongo.cat): app musical para Android con más de un millón de descargas
+- [Notes](https://antruc.dev/notes/): notas que se guardan en el navegador
+- [Kaomoji](https://antruc.dev/kaomoji/): emoticonos japoneses para copiar con un click
+- [Política de privacidad de Scrita](https://raw.githubusercontent.com/antruc/scrita/main/PRIVACY.md)

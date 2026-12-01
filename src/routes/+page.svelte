@@ -106,6 +106,34 @@
     ['SIG', 'ArcGIS, QGIS'],
     ['Idiomas', 'Español (nativo), Inglés (avanzado)']
   ]
+
+  const site = 'https://antruc.dev/'
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: site,
+    inLanguage: 'es',
+    mainEntity: {
+      '@type': 'Person',
+      name: 'Antonio Rubio Castañeda',
+      url: site,
+      email: 'mailto:admin@antruc.dev',
+      image: `${site}img/logo-light.svg`,
+      jobTitle: jobs[0].role,
+      worksFor: { '@type': 'Organization', name: jobs[0].place },
+      address: {
+        '@type': 'PostalAddress',
+        addressRegion: 'Jalisco',
+        addressCountry: 'MX'
+      },
+      knowsLanguage: ['es', 'en'],
+      knowsAbout: ['Desarrollo web', 'Desarrollo Android', 'SIG', 'Python'],
+      sameAs: ['https://github.com/antruc']
+    }
+  }
+
+  // Escape < so the JSON cannot close the script tag
+  const jsonLd = JSON.stringify(ld).replaceAll('<', '\\u003c')
 </script>
 
 <svelte:head>
@@ -114,6 +142,7 @@
     name="description"
     content="CV de Antonio Rubio Castañeda, desarrollador web, Android y SIG."
   />
+  {@html `<script type="application/ld+json">${jsonLd}</` + `script>`}
 </svelte:head>
 
 <main>

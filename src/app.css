@@ -59,6 +59,10 @@ dt {
   color: var(--muted-foreground);
 }
 
+dl {
+  margin-bottom: var(--space-4);
+}
+
 dd {
   margin: 0;
 }

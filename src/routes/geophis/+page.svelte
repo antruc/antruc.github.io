@@ -7,7 +7,7 @@
   const doc = `${repo}/blob/main/src/geophis/GEOPHIS.md`
 
   const tagline =
-    'Librería de Python con una función en español por cada tarea SIG, del trabajo forestal y territorial, del shapefile y las curvas de nivel a las hectáreas por clase. Scripts que se leen como la tarea y que una IA puede escribir por ti.'
+    'Librería de Python con una función en español por cada tarea SIG, del shapefile y las curvas de nivel a las hectáreas por clase. Scripts que se leen como la tarea y que una IA puede escribir por ti.'
 
   const example = `import geophis as geo
 
@@ -22,15 +22,10 @@ geo.guardar(predio, "predio_utm.shp")`
 python -c "import geophis; print(geophis.__version__)"  # comprueba
 pip install -U geophis                                   # actualiza`
 
-  const cli = `geophis predio.shp kmz          # crea predio.kmz
-geophis ruta.gpx shp            # crea ruta.shp
-geophis a.shp b.shp c.shp kmz   # varios a la vez
-geophis ayuda`
-
   const about = [
     [
       'Cubre',
-      'Vector y tabla, MDE desde curvas de nivel, pendiente, clases por rangos, índices de vegetación, rutas, hidrología y Sentinel-2.'
+      'Vector y tabla: cargar, guardar y convertir entre shp, gpkg, geojson, gpx, kml, kmz, CSV y Excel en una línea. MDE desde curvas de nivel, pendiente, clases por rangos, índices de vegetación, rutas, hidrología y Sentinel-2.'
     ],
     [
       'Úsala cuando',
@@ -89,6 +84,12 @@ geophis ayuda`
       </div>
     {/each}
   </dl>
+  <p>
+    <strong>¿Necesitas una app simple para convertir archivos?</strong>
+    <a href="https://github.com/antruc/nahual" target="_blank">Nahual</a> usa geophis
+    para pasar de shp a kml, de gpx a shp, de Excel a kmz y más, en Windows y Linux,
+    sin escribir código.
+  </p>
 
   <h2 id="instalacion">Instalación</h2>
   <pre><code>{install}</code></pre>
@@ -144,24 +145,6 @@ geophis ayuda`
     <code>~/.agents/skills/</code> en los demás agentes.
   </p>
 
-  <h2>Comando de consola</h2>
-  <p>
-    Al instalar geophis también queda un comando que convierte capas entre
-    formatos:
-  </p>
-  <pre><code>{cli}</code></pre>
-  <ul>
-    <li>Acepta shp, gpkg, geojson, gpx, kml y kmz.</li>
-    <li>
-      La salida queda en la misma carpeta, con el mismo nombre y la extensión
-      nueva.
-    </li>
-    <li>
-      Si la salida ya existe, pregunta antes de sobrescribir. Con
-      <code>--si</code> sobrescribe sin preguntar.
-    </li>
-  </ul>
-
   <h2>Ejemplo</h2>
   <pre><code>{example}</code></pre>
 
@@ -185,7 +168,8 @@ geophis ayuda`
       opcional. Un ejemplo de normas de trabajo para que la IA siga las de tu
       equipo: dónde entregar los scripts, cómo nombrarlos y cuándo correr el
       proceso. Se adapta y se pega en las instrucciones del proyecto, o se
-      guarda como AGENTS.md con un agente.
+      guarda como AGENTS.md con un agente. En Claude Code, además, un CLAUDE.md
+      con la línea <code>@AGENTS.md</code>.
     </li>
     <li>
       <a href="{repo}/blob/main/docs/DECISIONES.md" target="_blank"

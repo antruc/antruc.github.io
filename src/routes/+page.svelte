@@ -19,6 +19,12 @@
       tags: ['Python', 'Windows y Linux']
     },
     {
+      name: 'Nahual',
+      href: '/nahual/',
+      text: 'Convierte archivos SIG entre shp, gpkg, kml, kmz, gpx, Excel y más, sin conexión y sin escribir código.',
+      tags: ['Python', 'Windows y Linux']
+    },
+    {
       name: 'tumba',
       href: '/tumba/',
       text: 'CLI que cifra archivos con AES-GCM 256 y oculta su nombre y su tipo.',

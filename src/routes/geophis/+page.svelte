@@ -86,9 +86,8 @@ pip install -U geophis                                   # actualiza`
   </dl>
   <p>
     <strong>¿Necesitas una app simple para convertir archivos?</strong>
-    <a href="https://github.com/antruc/nahual" target="_blank">Nahual</a> usa geophis
-    para pasar de shp a kml, de gpx a shp, de Excel a kmz y más, en Windows y Linux,
-    sin escribir código.
+    <a href="/nahual/">Nahual</a> usa geophis para pasar de shp a kml, de gpx a shp,
+    de Excel a kmz y más, en Windows y Linux, sin escribir código.
   </p>
 
   <h2 id="instalacion">Instalación</h2>

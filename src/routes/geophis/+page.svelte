@@ -7,7 +7,7 @@
   const doc = `${repo}/blob/main/src/geophis/GEOPHIS.md`
 
   const tagline =
-    'Librería de Python con una función en español por cada tarea SIG, del shapefile y las curvas de nivel a las hectáreas por clase. Scripts que se leen como la tarea y que una IA puede escribir por ti.'
+    'Librería de Python con una función en español por cada tarea SIG, del shapefile y el MDE a curvas de nivel, clases de pendiente, cuencas y superficies en hectáreas. Scripts que se leen como la tarea y que una IA puede escribir por ti.'
 
   const example = `import geophis as geo
 
@@ -25,24 +25,24 @@ pip install -U geophis                                   # actualiza`
   const about = [
     [
       'Cubre',
-      'Vector y tabla: cargar, guardar y convertir entre shp, gpkg, geojson, gpx, kml, kmz, CSV y Excel en una línea. MDE desde curvas de nivel, pendiente, clases por rangos, índices de vegetación, rutas, hidrología y Sentinel-2.'
+      'Vector y tabla: cargar, guardar y convertir entre shp, gpkg, geojson, gpx, kml, kmz, CSV y Excel en una línea. Curvas de nivel y pendiente desde un MDE (.tif o el .xyz de INEGI), clases por rangos, índices de vegetación, rutas, hidrología y Sentinel-2. Si solo tienes curvas, también interpola el MDE.'
     ],
     [
       'Úsala cuando',
-      'Repites el mismo proceso en cada predio, o cambia un dato y hay que rehacer el MDE, la pendiente y las superficies.'
+      'Repites el mismo proceso en cada predio, o cambia un dato y hay que rehacer las curvas, la pendiente y las superficies.'
     ],
     [
       'Te protege de',
-      'Capas en CRS distintos, superficies viejas después de recortar, huecos entre clases y terreno inventado fuera de las curvas.'
+      'Cargar la cartografía estatal entera para un predio chico, capas en CRS distintos, superficies viejas después de recortar, huecos entre clases y terreno inventado donde el MDE no tiene dato.'
     ],
     [
       'Cifras',
-      'Resolución, umbrales y superficie mínima se miden de tus datos, y la consola dice de dónde salió cada número.'
+      'Si el MDE sale de curvas, resolución, umbrales y superficie mínima se miden de tus datos. Con un MDE ya hecho, la resolución la declaras tú. La consola dice de dónde salió cada número.'
     ],
     ['Errores', 'En español, con qué falló y cómo arreglarlo.'],
     [
       'Lo que no hace',
-      'No clasifica imágenes de satélite, no geocodifica direcciones y no se conecta con QGIS ni ArcGIS. Solo usa internet para bajar Sentinel-2 desde Earth Search.'
+      'No clasifica imágenes de satélite, no geocodifica direcciones y no se conecta con QGIS ni ArcGIS. Por su cuenta solo usa internet para bajar Sentinel-2 desde Earth Search; también lee un ráster remoto si le das su URL.'
     ]
   ]
 
@@ -53,7 +53,7 @@ pip install -U geophis                                   # actualiza`
     runtimePlatform: 'Python 3.11 a 3.14',
     license: 'https://spdx.org/licenses/GPL-3.0-or-later.html',
     keywords:
-      'SIG, GIS, forestal, geopandas, rasterio, MDE, pendiente, cuencas',
+      'SIG, GIS, forestal, geopandas, rasterio, MDE, curvas de nivel, pendiente, cuencas',
     sameAs: ['https://pypi.org/project/geophis/']
   }
 </script>
@@ -94,8 +94,9 @@ pip install -U geophis                                   # actualiza`
   <pre><code>{install}</code></pre>
   <ul>
     <li>
-      Requiere Python 3.11 a 3.14. Por debajo usa geopandas, rasterio y otras
-      librerías, que se instalan solas.
+      Requiere Python 3.11 a 3.14. Python 3.15 todavía no: pyogrio y
+      scikit-image no tienen versión estable para 3.15. Por debajo usa
+      geopandas, rasterio y otras librerías, que se instalan solas.
     </li>
     <li>
       En Windows, si <code>pip</code> no se reconoce, usa
@@ -120,9 +121,11 @@ pip install -U geophis                                   # actualiza`
       en tu asistente. Trae todas las funciones, sus trampas y las reglas de trabajo.
     </li>
     <li>
-      Pide la tarea en lenguaje normal, por ejemplo: "recorta las curvas al
-      predio, saca el MDE y clasifica la pendiente en 0 a 15, 15 a 30 y más de
-      30 %". Si falta una decisión, la IA pregunta antes de escribir código.
+      Pide la tarea en lenguaje normal, por ejemplo: "del MDE del predio, saca
+      las curvas cada 5 m y clasifica la pendiente en 0 a 15, 15 a 30 y más de
+      30 %". Lo que decides tú (rangos, escala, equidistancia) va en el pedido;
+      lo que se puede medir, como la zona UTM, lo mide el script. Si falta una
+      decisión, la IA pregunta antes de escribir código.
     </li>
     <li>
       Corre el script con <code>python mi_script.py</code> y pega la salida de consola
@@ -140,8 +143,9 @@ pip install -U geophis                                   # actualiza`
   <p>
     Sin Node.js, copia la carpeta
     <a href="{repo}/tree/main/skills/geophis" target="_blank">skills/geophis</a>
-    a <code>~/.claude/skills/</code> en Claude Code o a
-    <code>~/.agents/skills/</code> en los demás agentes.
+    a <code>~/.claude/skills/</code> en Claude Code, a
+    <code>~/.agents/skills/</code> en Codex, o a <code>.agents/skills/</code>
+    dentro de tu carpeta de trabajo en Cursor, Gemini CLI y Copilot.
   </p>
 
   <h2>Ejemplo</h2>
@@ -152,7 +156,7 @@ pip install -U geophis                                   # actualiza`
     <li>
       <a href={doc} target="_blank">GEOPHIS.md</a>: la referencia completa, para
       personas y para IA. Todas las funciones con su firma, las reglas y las
-      recetas de MDE, pendiente e hidrología.
+      recetas de curvas de nivel, pendiente e hidrología.
     </li>
     <li>
       <a href="{repo}/blob/main/docs/API.md" target="_blank">API.md</a>: índice
@@ -160,15 +164,17 @@ pip install -U geophis                                   # actualiza`
     </li>
     <li>
       <a href="{repo}/tree/main/ejemplos" target="_blank">ejemplos</a>: scripts
-      completos de caminos, hidrología y MDE.
+      completos de caminos, hidrología, curvas de nivel desde un MDE y MDE desde
+      curvas.
     </li>
     <li>
       <a href="{repo}/blob/main/docs/NORMAS.md" target="_blank">NORMAS.md</a>:
       opcional. Un ejemplo de normas de trabajo para que la IA siga las de tu
       equipo: dónde entregar los scripts, cómo nombrarlos y cuándo correr el
       proceso. Se adapta y se pega en las instrucciones del proyecto, o se
-      guarda como AGENTS.md con un agente. En Claude Code, además, un CLAUDE.md
-      con la línea <code>@AGENTS.md</code>.
+      guarda como AGENTS.md con un agente. En Claude Code anterior a 2.1.277, o
+      si ya hay un CLAUDE.md en esa carpeta o más arriba, agrega la línea
+      <code>@AGENTS.md</code> a su CLAUDE.md.
     </li>
     <li>
       <a href="{repo}/blob/main/docs/DECISIONES.md" target="_blank"

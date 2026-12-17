@@ -16,7 +16,7 @@ Resultado     un polígono por predio, listo para Google Earth`
   const features = [
     [
       'Ocho formatos',
-      'Lee y escribe shp, gpkg, geojson, kml, kmz, gpx, csv y Excel (.xlsx).'
+      'Lee y escribe shp, gpkg, geojson, kml, kmz, gpx, csv y Excel (.xlsx). Si el archivo mezcla puntos, líneas y polígonos, guarda uno por tipo.'
     ],
     [
       'Cambia la geometría',
@@ -28,7 +28,7 @@ Resultado     un polígono por predio, listo para Google Earth`
     ],
     [
       'Avisa lo que se pierde',
-      'Si una fila no tenía coordenadas o una geometría no cabe en el formato, lo dice al terminar.'
+      'Si una fila no tenía coordenadas, o un campo o una geometría no cabe en el formato, lo dice al terminar.'
     ],
     [
       'Nunca sobrescribe',
@@ -96,8 +96,10 @@ Resultado     un polígono por predio, listo para Google Earth`
   <h2>Instalación</h2>
   <p>
     Descarga el instalador para Windows (.msi) o Linux (.deb) desde
-    <a href="{repo}/releases" target="_blank">GitHub</a>. Incluye Python y todas
-    las dependencias: no hay que instalar nada más.
+    <a href="{repo}/releases" target="_blank">GitHub</a>. El de Windows incluye
+    Python y todas las dependencias: no hay que instalar nada más. El de Linux
+    usa el Python del sistema, así que solo sirve en la distro y versión para la
+    que se construyó.
   </p>
   <ul>
     <li>
@@ -117,8 +119,17 @@ Resultado     un polígono por predio, listo para Google Earth`
       cancelar.
     </li>
     <li>
-      GPX no admite polígonos, y CSV y Excel solo guardan la tabla, con X/Y en
-      las capas de puntos.
+      GPX no admite polígonos y solo guarda los campos de su formato, como
+      nombre, descripción y elevación. De GPX a GPX se copia todo.
+    </li>
+    <li>
+      CSV y Excel guardan la tabla de una sola capa, con las coordenadas si es
+      de puntos. De un Excel se lee solo la primera hoja, con el encabezado en
+      la primera fila.
+    </li>
+    <li>
+      Para cambiar la geometría, elige una capa: la opción
+      <strong>Todo (un archivo por tipo)</strong> no la cambia.
     </li>
     <li>
       Si tus datos están en NAD27 y dejas WGS84 en el menú de datum, quedan unos

@@ -116,7 +116,7 @@
     />
     <img
       src="/img/anima/anima-windows.png"
-      alt="Ventana de Anima en Windows con los botones Input, Output y Process"
+      alt="Ventana de Anima en Windows con los botones Entrada, Salida y Procesar"
       width="454"
       height="273"
     />
@@ -135,11 +135,3 @@
     </li>
   </ul>
 </Project>
-
-<style>
-  .shots {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    gap: var(--space-4);
-  }
-</style>

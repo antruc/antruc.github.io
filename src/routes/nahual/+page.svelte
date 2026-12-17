@@ -5,14 +5,6 @@
 
   const repo = 'https://github.com/antruc/nahual'
 
-  const example = `levantamiento.xlsx  ->  Nahual  ->  levantamiento.kmz
-
-Entrada       levantamiento.xlsx, con columnas X/Y
-Salida como   KMZ
-Geometría     Puntos a polígono
-Agrupar por   predio
-Resultado     un polígono por predio, listo para Google Earth`
-
   const features = [
     [
       'Ocho formatos',
@@ -139,7 +131,20 @@ Resultado     un polígono por predio, listo para Google Earth`
   </ul>
 
   <h2>Ejemplo</h2>
-  <pre><code>{example}</code></pre>
+  <div class="shots">
+    <img
+      src="/img/nahual/nahual-linux.png"
+      alt="Ventana de Nahual en Linux con los botones Entrada, Carpeta y Convertir y el menú Salida como"
+      width="454"
+      height="273"
+    />
+    <img
+      src="/img/nahual/nahual-windows.png"
+      alt="Ventana de Nahual en Windows con los botones Entrada, Carpeta y Convertir y el menú Salida como"
+      width="454"
+      height="273"
+    />
+  </div>
 
   <h2>Documentación</h2>
   <ul>

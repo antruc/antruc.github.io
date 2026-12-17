@@ -25,11 +25,7 @@ pip install -U geophis                                   # actualiza`
   const about = [
     [
       'Cubre',
-      'Vector y tabla: cargar, guardar y convertir entre shp, gpkg, geojson, gpx, kml, kmz, CSV y Excel en una línea. Curvas de nivel y pendiente desde un MDE (.tif o el .xyz de INEGI), clases por rangos, índices de vegetación, rutas, hidrología y Sentinel-2. Si solo tienes curvas, también interpola el MDE.'
-    ],
-    [
-      'Úsala cuando',
-      'Repites el mismo proceso en cada predio, o cambia un dato y hay que rehacer las curvas, la pendiente y las superficies.'
+      'Vector y tabla: convertir entre shp, gpkg, geojson, gpx, kml, kmz, CSV y Excel, también archivos con puntos, líneas y polígonos mezclados. Curvas de nivel y pendiente por clases desde un MDE de terreno o desde una carta de curvas, índices de vegetación, rutas, hidrología y Sentinel-2 sin cuenta ni token.'
     ],
     [
       'Te protege de',
@@ -41,8 +37,12 @@ pip install -U geophis                                   # actualiza`
     ],
     ['Errores', 'En español, con qué falló y cómo arreglarlo.'],
     [
+      'Úsala cuando',
+      'Repites el mismo proceso en cada predio, o cambia un dato y hay que rehacer las curvas, la pendiente y las superficies.'
+    ],
+    [
       'Lo que no hace',
-      'No clasifica imágenes de satélite, no geocodifica direcciones y no se conecta con QGIS ni ArcGIS. Por su cuenta solo usa internet para bajar Sentinel-2 desde Earth Search; también lee un ráster remoto si le das su URL.'
+      'No lee nubes de puntos LAS/LAZ, no clasifica imágenes de satélite, no geocodifica direcciones y no se conecta con QGIS ni ArcGIS. Por su cuenta solo usa internet para bajar Sentinel-2 desde Earth Search; también lee un ráster remoto si le das su URL.'
     ]
   ]
 
@@ -69,6 +69,14 @@ pip install -U geophis                                   # actualiza`
   ]}
   {ld}
 >
+  <img
+    class="logo"
+    src="/img/geophis/logo.svg"
+    alt="Logo de geophis"
+    width="267"
+    height="267"
+  />
+
   <h2>Para qué sirve</h2>
   <p>
     Para automatizar el trabajo forestal y territorial que termina en un
@@ -183,3 +191,10 @@ pip install -U geophis                                   # actualiza`
     </li>
   </ul>
 </Project>
+
+<style>
+  .logo {
+    display: block;
+    margin-inline: auto;
+  }
+</style>
